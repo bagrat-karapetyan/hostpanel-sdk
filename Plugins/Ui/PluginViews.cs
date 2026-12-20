@@ -100,7 +100,7 @@ public static class PluginViews
     /// Gets the members of schema version 1 whose value is a <see cref="PluginViewRoute"/>, wherever they appear:
     /// <c>route</c> (an action, a form submit, a data <c>source</c>), and <c>send</c>, <c>history</c> and <c>voice</c>
     /// (a chat). <c>voice</c> is a POST route that takes <c>{ "audio": base64, "mimeType": string }</c>, a clip
-    /// recorded at the chat's microphone, and answers <c>{ "text": string }</c> for the message field (since 3.22.0).
+    /// recorded at the chat's microphone, and answers <c>{ "text": string }</c> for the message field (since 3.23.0).
     /// Compared exactly.
     /// </summary>
     public static IReadOnlyList<string> RouteProperties { get; } = ["route", "send", "history", "voice"];

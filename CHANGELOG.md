@@ -5,14 +5,24 @@ All notable changes to the `Hostpanel.Sdk` package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.22.0]
+## [3.23.0]
 
-The member below is new, so a plugin built on 3.21.x compiles and loads unchanged. A host built on an earlier version does not treat `voice` as a route reference, so a plugin whose chat declares one sets `minHostVersion` to the first host release that reads it (0.14.0); an older host shows the chat without a microphone.
+The member below is new, so a plugin built on 3.22.x compiles and loads unchanged. A host built on an earlier version does not treat `voice` as a route reference, so a plugin whose chat declares one sets `minHostVersion` to the first host release that reads it (0.16.0); an older host shows the chat without a microphone.
 
 ### Added
 
 - `PluginViews.RouteProperties` holds `voice`: a `chat` block may name a POST route that turns a clip recorded at the chat's microphone into text for the message field. The host sends `{ "audio": base64, "mimeType": string }` (the clip and its container, such as `audio/webm`) and reads `{ "text": string }`; nothing is sent as a message. Like `send` and `history`, the route must be one the plugin declares, in the area of the page that shows the view. Example: `"voice": { "method": "post", "path": "/services/{serviceId}/site/chat/voice" }`.
-- `PluginSdkHostReleases` has the row for SDK 3.22.0 (host release 0.14.0).
+- `PluginSdkHostReleases` has the row for SDK 3.23.0 (host release 0.16.0).
+
+## [3.22.0]
+
+A plugin that only reads `PluginHostingCapabilities` compiles and loads unchanged. Code that constructs it (a test double of the host) passes the new `SharedZones` argument. A host older than 0.15.0 reports no shared zone, so a plugin that relies on one sets `minHostVersion` to 0.15.0.
+
+### Added
+
+- `PluginCompanionHostnames`: the one rule that names the companion host of a service domain for a label (a stage or a private preview). Under an ordinary domain it is `label.domain` (`stage.example.com`); under a shared zone, a zone the operator hands out one label of per service (`sites.example.net`), it is a sibling in the same zone (`shop-stage.sites.example.net` for `shop.sites.example.net`), which the zone's wildcard DNS record and certificate already cover. `SharedZoneOf` answers the zone a domain is one label under. The host uses the same rule to accept the website and to frame it, so the plugin and the host always agree on the name.
+- `PluginHostingCapabilities.SharedZones`: the operator's shared zones, a positional parameter of the record after `PhpVersions`; empty when the operator set none.
+- `PluginSdkHostReleases` has the row for SDK 3.22.0 (host release 0.15.0).
 
 ## [3.21.0]
 
